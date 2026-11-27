@@ -18,7 +18,7 @@
 
 Summary:        Platform for server side programming on JavaScript
 Name:           nodejs24
-Version:        24.22.1
+Version:        24.22.3
 Release:        0%{?dist}
 License:        MIT
 Group:          Development/Tools
@@ -111,6 +111,9 @@ rm -rf %{buildroot}
 ################################################################################
 
 %changelog
+* Fri Nov 27 2026 Anton Novojilov <andy@essentialkaos.com> - 24.22.3-0
+- https://nodejs.org/en/blog/release/v24.22.3
+
 * Sat Oct 24 2026 Anton Novojilov <andy@essentialkaos.com> - 24.22.1-0
 - https://nodejs.org/en/blog/release/v24.22.1
 

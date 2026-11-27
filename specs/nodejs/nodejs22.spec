@@ -18,7 +18,7 @@
 
 Summary:        Platform for server side programming on JavaScript
 Name:           nodejs22
-Version:        22.23.4
+Version:        22.23.5
 Release:        0%{?dist}
 License:        MIT
 Group:          Development/Tools
@@ -111,6 +111,9 @@ rm -rf %{buildroot}
 ################################################################################
 
 %changelog
+* Fri Nov 27 2026 Anton Novojilov <andy@essentialkaos.com> - 22.23.5-0
+- https://nodejs.org/en/blog/release/v22.23.5
+
 * Fri Oct 23 2026 Anton Novojilov <andy@essentialkaos.com> - 22.23.4-0
 - https://nodejs.org/en/blog/release/v22.23.4
 
