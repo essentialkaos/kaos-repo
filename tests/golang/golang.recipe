@@ -51,7 +51,7 @@ command "go run test.go" "Execute basic script withput CGO"
 command "-" "Enable CGO for the build test"
   env-set CGO_ENABLED 1
 
-+command "go run test-cgo.go" "Execute basic script with cgo"
++command "go run test-cgo.go" "Execute basic script with CGO"
   exit 0
   output-contains "42"
 
