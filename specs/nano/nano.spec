@@ -8,7 +8,7 @@
 
 ################################################################################
 
-%define ek_theme_version  1.5.0
+%define ek_theme_version  1.5.1
 
 ################################################################################
 
@@ -113,6 +113,7 @@ fi
 * Wed Oct 21 2026 Anton Novojilov <andy@essentialkaos.com> - 9.3-0
 - On the mini bar, an overlong filename gets properly clipped.
 - The keypad operator keys produce their inscribed characters.
+- blackhole theme updated to the latest version
 
 * Wed Oct 21 2026 Anton Novojilov <andy@essentialkaos.com> - 9.2-0
 - Nano refuses to start when standard output is not a terminal.
