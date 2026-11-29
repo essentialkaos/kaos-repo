@@ -1,7 +1,7 @@
 # Bibop recipe for PostgreSQL 19 Libraries
 # See more: https://kaos.sh/bibop
 
-pkg gcc postgresql19-devel postgresql19-libs postgresql19-ecpg-libs postgresql19-libs-oauth
+pkg gcc postgresql19-devel postgresql19-ecpg-devel postgresql19-ecpg-libs postgresql19-libs postgresql19-libs-oauth
 
 var version      19
 var install_dir  /usr/pgsql-{version}

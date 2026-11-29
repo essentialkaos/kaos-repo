@@ -1,7 +1,7 @@
 # Bibop recipe for PostgreSQL 19
 # See more: https://kaos.sh/bibop
 
-pkg postgresql19-contrib postgresql19-devel postgresql19-docs postgresql19-libs postgresql19-ecpg-libs postgresql19-libs-oauth postgresql19-static postgresql19-llvmjit postgresql19-plperl postgresql19-plpython3 postgresql19-pltcl postgresql19-server
+pkg postgresql19-contrib postgresql19-devel postgresql19-docs postgresql19-ecpg-devel postgresql19-ecpg-libs postgresql19-libs postgresql19-libs-oauth postgresql19-llvmjit postgresql19-plperl postgresql19-plpython3 postgresql19-pltcl postgresql19-server postgresql19-static postgresql19-static
 
 require-root yes
 unsafe-actions yes
@@ -121,16 +121,16 @@ command "-" "Check symlinks linker and pkgconfig configs"
   link {LIBDIR}/pkgconfig/libpq.pc {install_dir}/lib/pkgconfig/libpq.pc
 
 command "-" "Check static libs"
-  exist {LIBDIR}/lib/libpq.a
-  exist {LIBDIR}/lib/libpq-oauth.a
-  exist {LIBDIR}/lib/libpgcommon.a
-  exist {LIBDIR}/lib/libpgcommon_shlib.a
-  exist {LIBDIR}/lib/libpgport.a
-  exist {LIBDIR}/lib/libpgport_shlib.a
-  exist {LIBDIR}/lib/libpgfeutils.a
+  exist {lib_dir}/libpq.a
+  exist {lib_dir}/libpq-oauth.a
+  exist {lib_dir}/libpgcommon.a
+  exist {lib_dir}/libpgcommon_shlib.a
+  exist {lib_dir}/libpgport.a
+  exist {lib_dir}/libpgport_shlib.a
+  exist {lib_dir}/libpgfeutils.a
   
-  exist {LIBDIR}/lib/libecpg.a
-  exist {LIBDIR}/lib/libecpg_compat.a
+  exist {lib_dir}/libecpg.a
+  exist {lib_dir}/libecpg_compat.a
 
 command "-" "Check LLVM Bitcode"
   exist {lib_dir}/bitcode
