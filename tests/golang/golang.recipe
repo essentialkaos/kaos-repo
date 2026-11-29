@@ -36,20 +36,27 @@ command "-" "Check sources"
   dir {goroot_dir}/src
   exist {goroot_dir}/src/vendor/modules.txt
 
-command "-" "Configure build cache"
+command "-" "Configure environment variables"
   env-set GOCACHE {cache_dir}
+  env-set CGO_ENABLED 0
 
 command "go version" "Check version info"
   exit 0
   output-contains "go version go"
 
-command "go run test.go" "Execute basic script"
+command "go run test.go" "Execute basic script withput CGO"
   exit 0
   output-contains "GOLANG WORKS"
 
-command "go run test-cgo.go" "Execute basic script with cgo"
+command "-" "Enable CGO for the build test"
+  env-set CGO_ENABLED 1
+
++command "go run test-cgo.go" "Execute basic script with cgo"
   exit 0
   output-contains "42"
+
++command "-" "Disable CGO for following tests"
+  env-set CGO_ENABLED 0
 
 ## AIX #########################################################################
 
@@ -265,7 +272,7 @@ command "GOOS=windows GOARCH=amd64 go build -o test_windows_amd64 test.go" "Comp
   exist test_windows_amd64
   !empty test_windows_amd64
 
-command "GOOS=windows GOARCH=arm go build -o test_windows_arm test.go" "Compile windows/arm"
+command "GOOS=windows GOARCH=arm64 go build -o test_windows_arm test.go" "Compile windows/arm"
   exit 0
   exist test_windows_arm
   !empty test_windows_arm
