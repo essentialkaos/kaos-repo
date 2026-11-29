@@ -119,6 +119,7 @@ rm -rf %{buildroot}
 
 pushd contrib/minizip
   %{make_install}
+  install -m 644 ints.h %{buildroot}%{_includedir}/minizip/
 popd
 
 rm -f %{buildroot}%{_libdir}/*.la
