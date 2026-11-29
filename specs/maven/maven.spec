@@ -83,6 +83,12 @@ rm -f %{buildroot}%{pkg_homedir}/README.txt
 # Remove Win scripts
 rm -f %{buildroot}%{pkg_homedir}/bin/*.cmd
 
+# Remove libs for other paltforms
+rm -rf %{buildroot}%{pkg_homedir}/lib/jline-native/FreeBSD
+rm -rf %{buildroot}%{pkg_homedir}/lib/jline-native/Linux/arm*
+rm -rf %{buildroot}%{pkg_homedir}/lib/jline-native/Linux/ppc64
+rm -rf %{buildroot}%{pkg_homedir}/lib/jline-native/Linux/x86
+
 for jarfile in %{buildroot}%{pkg_homedir}/lib/%{name}-*.jar ; do
   jarname=$(basename "$jarfile" .jar)
   ln -sfv %{pkg_homedir}/lib/${jarname}.jar %{buildroot}%{_datadir}/java/%{name}/${jarname}.jar
