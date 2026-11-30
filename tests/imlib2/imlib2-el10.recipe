@@ -1,7 +1,7 @@
 # Bibop recipe for imlib2
 # See more: https://kaos.sh/bibop
 
-pkg imlib2 imlib2-devel imlib2-filters imlib2-loader_argb imlib2-loader_bmp imlib2-loader_bz2 imlib2-loader_ff imlib2-loader_gif imlib2-loader_gz imlib2-loader_ico imlib2-loader_id3 imlib2-loader_jpeg imlib2-loader_lbm imlib2-loader_png imlib2-loader_pnm imlib2-loader_tga imlib2-loader_tiff imlib2-loader_xbm imlib2-loader_xpm
+pkg imlib2 imlib2-devel imlib2-filters imlib2-loader_ani imlib2-loader_argb imlib2-loader_bmp imlib2-loader_bz2 imlib2-loader_ff imlib2-loader_gif imlib2-loader_gz imlib2-loader_ico imlib2-loader_id3 imlib2-loader_jpeg imlib2-loader_lbm imlib2-loader_lzma imlib2-loader_png imlib2-loader_pnm imlib2-loader_qoi imlib2-loader_tga imlib2-loader_tiff imlib2-loader_webp imlib2-loader_xbm imlib2-loader_xpm
 
 fast-finish yes
 

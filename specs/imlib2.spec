@@ -6,7 +6,7 @@
 
 Summary:        Powerful image loading and rendering library
 Name:           imlib2
-Version:        1.12.3
+Version:        1.13.0
 Release:        0%{?dist}
 License:        BSD
 Group:          System Environment/Libraries
@@ -272,6 +272,32 @@ Quite OK Image Format loader/saver for Imlib2.
 
 ################################################################################
 
+%if 0%{?rhel} == 10
+################################################################################
+
+%package loader_lzma
+Summary:  Imlib2 .lzma loader
+Group:  System Environment/Libraries
+
+Requires:  %{name} = %{version}
+
+%description loader_lzma
+LZMA loader/saver for Imlib2.
+
+################################################################################
+
+%package loader_webp
+Summary:  Imlib2 .webp loader
+Group:  System Environment/Libraries
+
+Requires:  %{name} = %{version}
+
+%description loader_webp
+WebP image loader/saver for Imlib2.
+
+################################################################################
+%endif
+
 %prep
 %{crc_check}
 
@@ -323,7 +349,8 @@ rm -rf %{buildroot}
 %{_bindir}/%{name}_*
 %{_libdir}/*.so
 %{_libdir}/pkgconfig/%{name}.pc
-%{_includedir}/*
+%{_includedir}/Imlib2.h
+%{_includedir}/Imlib2_Loader.h
 %{_datadir}/%{name}
 
 %files filters
@@ -403,9 +430,35 @@ rm -rf %{buildroot}
 %defattr(-,root,root,-)
 %attr(755,root,root) %{_libdir}/%{name}/loaders/qoi.so
 
+%if 0%{?rhel} == 10
+%files loader_lzma
+%defattr(-,root,root,-)
+%attr(755,root,root) %{_libdir}/%{name}/loaders/lzma.so
+
+%files loader_webp
+%defattr(-,root,root,-)
+%attr(755,root,root) %{_libdir}/%{name}/loaders/webp.so
+%endif
+
 ################################################################################
 
 %changelog
+* Mon Nov 30 2026 Anton Novojilov <andy@essentialkaos.com> - 1.13.0-0
+- loader_ico: fix 32-bit byteswap macro usage on 16-bit struct fields
+- loader_jpeg: silence -Wcast-align error on 32-bit ARM architectures
+- HEIF loader: Require libheif >= 1.17
+- test: Additions for libheif 1.17
+- loaders: Include stdbool.h from Imlib2_Loader.h
+- test: Fix test_load when running configure with absolute path
+- colormodifiers: Remove never used commented out function
+- colormodifiers: Don't change alpha in colormodifier modifier functions
+- test_save: Additions for libheif 1.23
+- test_save: Corrections for avif
+- Add imlib_have_loader/saver_for() to query loader/saver support v1.13.0
+- WEBP saver: fix saving of opaque images
+- WEBP loader: fix decoding on big-endian
+- WEBP saver: fix saving on big-endian
+
 * Fri Aug 16 2024 Anton Novojilov <andy@essentialkaos.com> - 1.12.3-0
 - Updated to version 1.12.3
 
