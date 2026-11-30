@@ -13,13 +13,13 @@
 
 ################################################################################
 
-%define data_version  1.22
+%define data_version  1.25
 
 ################################################################################
 
 Summary:           Cartographic projection software (PROJ)
 Name:              proj
-Version:           9.6.2
+Version:           9.9.0
 Release:           0%{?dist}
 License:           MIT
 Group:             Applications/Engineering
@@ -131,7 +131,15 @@ rm -rf %{buildroot}
 
 %files
 %defattr(-,root,root,-)
-%{_bindir}/*
+%{_bindir}/cct
+%{_bindir}/cs2cs
+%{_bindir}/geod
+%{_bindir}/gie
+%{_bindir}/invgeod
+%{_bindir}/invproj
+%{_bindir}/proj
+%{_bindir}/projinfo
+%{_bindir}/projsync
 %{_libdir}/libproj.so.*
 %{_mandir}/man1/*.1*
 %{_defaultdocdir}/%{name}
@@ -176,6 +184,7 @@ rm -rf %{buildroot}
 %{_datadir}/%{name}/br_*
 %{_datadir}/%{name}/ca_*
 %{_datadir}/%{name}/ch_*
+%{_datadir}/%{name}/co_*
 %{_datadir}/%{name}/cz_*
 %{_datadir}/%{name}/de_*
 %{_datadir}/%{name}/DK
@@ -208,6 +217,9 @@ rm -rf %{buildroot}
 ################################################################################
 
 %changelog
+* Mon Nov 30 2026 Anton Novojilov <andy@essentialkaos.com> - 9.9.0-0
+- https://proj.org/en/9.9/news.html
+
 * Tue Aug 05 2025 Anton Novojilov <andy@essentialkaos.com> - 9.6.2-0
 - https://proj.org/en/9.6/news.html
 
