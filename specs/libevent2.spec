@@ -6,7 +6,7 @@
 
 Summary:        Abstract asynchronous event notification library
 Name:           libevent
-Version:        2.1.12
+Version:        2.1.13
 Release:        0%{?dist}
 License:        BSD
 Group:          System Environment/Libraries
@@ -93,6 +93,22 @@ rm -rf %{buildroot}
 ################################################################################
 
 %changelog
+* Mon Nov 30 2026 Anton Novojilov <andy@essentialkaos.com> - 2.1.13-0
+- Fix an out-of-bounds read in decode_tag_internal.
+- Fix an integer overflow in evtag_unmarshal_header.
+- Discard HTTP trailers, to prevent header smuggling attacks.
+- Restrict HTTP header parsing to prevent request smuggling.
+- Treat CRLF and %%00 more strictly in HTTP headers, to prevent
+  parser mismatch attacks.
+- Fix a heap out-of-bound write that could occur when using
+  AF_UNIX sockets and compiling libevent with -DNDEBUG.
+- Fixed a dangling pointer in evbuffer_add_reference.
+- Fix an out-of-bounds write in dnsname_to_labels
+  when building a DNS response of 2^16 bytes.
+- Avoid using strcpy() in sample/http-server.c.
+- Backport fixes for numerous compiler warnings.
+- Backport fixes for compilation with openssl 3 and later.
+
 * Thu Dec 01 2022 Anton Novojilov <andy@essentialkaos.com> - 2.1.12-0
 - tinytest: support timeout on Windows
 - Merge branch 'osx-clock'
