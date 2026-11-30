@@ -117,13 +117,13 @@
 
     <paths>
         <!-- basedir is only used if chroot is enabled -->
-        <basedir>/usr/share/icecast</basedir>
+        <basedir>/usr/share/icecast-kh</basedir>
 
         <!-- Note that if <chroot> is turned on below, these paths must both
              be relative to the new root, not the original root -->
         <logdir>/var/log/icecast</logdir>
-        <webroot>/usr/share/icecast/web</webroot>
-        <adminroot>/usr/share/icecast/admin</adminroot>
+        <webroot>/usr/share/icecast-kh/web</webroot>
+        <adminroot>/usr/share/icecast-kh/admin</adminroot>
         <pidfile>/var/run/icecast/icecast.pid</pidfile>
 
         <!-- Aliases: treat requests for 'source' path as being for 'dest' path

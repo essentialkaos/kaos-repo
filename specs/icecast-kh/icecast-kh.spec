@@ -1,7 +1,7 @@
 ################################################################################
 
 # rpmbuilder:github  karlheyes:icecast-kh
-# rpmbuilder:tag     icecast-2.4.0-kh22
+# rpmbuilder:tag     icecast-2.4.0-kh23
 
 ################################################################################
 
@@ -9,7 +9,7 @@
 %define groupname  icecast
 
 %define service_name  icecast
-%define kh_version    22
+%define kh_version    23
 
 ################################################################################
 
@@ -29,7 +29,7 @@ Source4:        json.xsl
 
 BuildRoot:      %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 
-BuildRequires:  make gcc coreutils autoconf >= 2.71 automake libtool
+BuildRequires:  make gcc coreutils autoconf automake libtool
 BuildRequires:  curl-devel libogg-devel libtheora-devel libvorbis-devel
 BuildRequires:  libxml2-devel libxslt-devel speex-devel openssl-devel
 
@@ -109,7 +109,7 @@ install -Dpm 0644 %{SOURCE1} %{buildroot}%{_unitdir}/%{name}.service
 install -Dpm 0644 %{SOURCE2} %{buildroot}%{_sysconfdir}/logrotate.d/%{name}
 install -Dpm 0640 %{SOURCE3} %{buildroot}%{_sysconfdir}/%{name}.xml
 
-install -Dpm 0644 %{SOURCE4} %{buildroot}%{_datadir}/%{name}/web/
+install -Dpm 0644 %{SOURCE4} %{buildroot}%{_datadir}/%{name}-kh/web/
 
 cp -a html/ AUTHORS NEWS TODO %{buildroot}%{_pkgdocdir}
 cp -a conf/*.dist %{buildroot}%{_pkgdocdir}/conf
@@ -151,15 +151,19 @@ fi
 %config(noreplace) %{_sysconfdir}/logrotate.d/%{name}
 %{_unitdir}/%{name}.service
 %{_bindir}/%{name}
-%{_datadir}/%{name}
+%{_datadir}/%{name}-kh
 
 %files doc
 %defattr(-,root,root,-)
-%doc %{_pkgdocdir}
+%doc %{_datadir}/doc/%{name}
+%doc %{_datadir}/doc/%{name}-kh
 
 ################################################################################
 
 %changelog
+* Tue Dec 01 2026 Anton Novojilov <andy@essentialkaos.com> - 2.4.0.kh23-0
+- https://github.com/karlheyes/icecast-kh/releases/tag/icecast-2.4.0-kh23
+
 * Sat Jul 08 2023 Anton Novojilov <andy@essentialkaos.com> - 2.4.0.kh22-0
 - https://github.com/karlheyes/icecast-kh/releases/tag/icecast-2.4.0-kh22
 
