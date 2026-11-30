@@ -8,15 +8,6 @@ fast-finish yes
 command "-" "Check binaries"
   app nasm
   app ndisasm
-  app ldrdf
-  app rdf2bin
-  app rdf2ihx
-  app rdf2com
-  app rdfdump
-  app rdflib
-  app rdx
-  app rdf2ith
-  app rdf2srec
 
 command "nasm --version" "Check NASM version info"
   exit 0
