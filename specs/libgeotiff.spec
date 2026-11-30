@@ -19,7 +19,7 @@ Source100:      checksum.sha512
 BuildRoot:      %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 
 BuildRequires:  make gcc gcc-c++ doxygen chrpath
-BuildRequires:  libtiff-devel libjpeg-turbo-devel zlib-devel proj-devel >= 6
+BuildRequires:  libtiff-devel libjpeg-turbo-devel zlib-devel proj-devel
 
 Provides:       %{name} = %{version}-%{release}
 

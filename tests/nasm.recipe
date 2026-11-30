@@ -1,7 +1,7 @@
 # Bibop recipe for nasm
 # See more: https://kaos.sh/bibop
 
-pkg nasm nasm-rdoff
+pkg nasm
 
 fast-finish yes
 
