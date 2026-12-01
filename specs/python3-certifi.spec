@@ -16,7 +16,7 @@
 
 Summary:        Python package for providing Mozilla's CA Bundle
 Name:           python3-%{pkgname}
-Version:        2025.01.31
+Version:        2026.11.20
 Release:        0%{?dist}
 License:        MPLv2.0
 Group:          Development/Libraries
@@ -30,7 +30,8 @@ BuildRoot:      %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 
 BuildArch:      noarch
 
-BuildRequires:  python3-devel python3-setuptools
+BuildRequires:  python3-devel python3-setuptools python3-wheel
+BuildRequires:  pyproject-rpm-macros
 
 Requires:       python3 ca-certificates
 
@@ -53,23 +54,26 @@ the identity of TLS hosts. It has been extracted from the Requests project.
 rm -rf %{pkgname}.egg-info
 
 %build
-%{py3_build}
+%pyproject_wheel
 
 %install
 rm -rf %{buildroot}
 
-%{py3_install}
+%pyproject_install
+%pyproject_save_files certifi
 
 ################################################################################
 
-%files
+%files -f %{pyproject_files}
 %defattr(-,root,root,-)
 %doc LICENSE README.rst
-%{python3_sitelib}/*
 
 ################################################################################
 
 %changelog
+* Tue Dec 01 2026 Anton Novojilov <andy@essentialkaos.com> - 2026.11.20-0
+- Updated to the latest release
+
 * Wed Apr 16 2025 Anton Novojilov <andy@essentialkaos.com> - 2025.01.31-0
 - Updated to the latest release
 
