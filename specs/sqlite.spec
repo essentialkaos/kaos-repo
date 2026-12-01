@@ -5,9 +5,9 @@
 ################################################################################
 
 %define ver_major     3
-%define ver_minor     41
-%define ver_patch     2
-%define release_year  2023
+%define ver_minor     54
+%define ver_patch     1
+%define release_year  2026
 %define tarversion    %{ver_major}%{ver_minor}0%{ver_patch}00
 
 ################################################################################
@@ -26,7 +26,7 @@ Source100:      checksum.sha512
 
 BuildRoot:      %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 
-BuildRequires:  make gcc glibc-devel readline-devel zlib-devel
+BuildRequires:  make gcc gcc-c++ glibc-devel readline-devel zlib-devel chrpath
 
 Requires:       %{name}-libs = %{version}
 
@@ -51,10 +51,6 @@ application that supports the Qt database plug-ins.
 %package libs
 Summary:  Shared library for SQLite
 Group:    Development/Libraries
-
-%if 0%{?rhel} == 7
-Requires:  %{name} = %{version}
-%endif
 
 %description libs
 This package contains the shared library for SQLite.
@@ -93,12 +89,14 @@ export CFLAGS="%{optflags} %{build_ldflags} \
                -DSQLITE_DISABLE_DIRSYNC=1 \
                -DSQLITE_SECURE_DELETE=1 \
                -DSQLITE_ENABLE_UNLOCK_NOTIFY=1 \
-               -DSQLITE_ENABLE_DBSTAT_VTAB=1 \
                -DSQLITE_ENABLE_FTS3_PARENTHESIS=1 \
-               -DSQLITE_ENABLE_DBPAGE_VTAB \
                -Wall -fno-strict-aliasing"
 
-%configure --enable-rtree \
+%configure --soname=legacy \
+           --enable-session \
+           --enable-dbpage \
+           --enable-dbstat \
+           --enable-rtree \
            --enable-fts3 \
            --enable-fts4 \
            --enable-fts5 \
@@ -113,6 +111,9 @@ rm -rf %{buildroot}
 
 rm -f %{buildroot}%{_libdir}/*.la
 rm -f %{buildroot}%{_libdir}/*.a
+
+chrpath --delete %{buildroot}%{_bindir}/sqlite3
+chrpath --delete %{buildroot}%{_libdir}/libsqlite*.so.*
 
 %post libs
 /sbin/ldconfig
@@ -129,7 +130,6 @@ rm -rf %{buildroot}
 %defattr(-,root,root,-)
 %doc README.txt
 %{_bindir}/sqlite3
-%{_libdir}/libsqlite*.so.*
 %{_mandir}/man1/*
 
 %files libs
@@ -145,6 +145,15 @@ rm -rf %{buildroot}
 ################################################################################
 
 %changelog
+* Tue Dec 01 2026 Anton Novojilov <andy@essentialkaos.com> - 3.54.1-0
+- https://www.sqlite.org/releaselog/3_54_1.html
+
+* Tue Dec 01 2026 Anton Novojilov <andy@essentialkaos.com> - 3.53.4-0
+- https://www.sqlite.org/releaselog/3_53_4.html
+
+* Tue Dec 01 2026 Anton Novojilov <andy@essentialkaos.com> - 3.51.3-0
+- https://www.sqlite.org/releaselog/3_51_3.html
+
 * Sat Sep 30 2023 Anton Novojilov <andy@essentialkaos.com> - 3.41.2-0
 - https://www.sqlite.org/releaselog/3_41_2.html
 
