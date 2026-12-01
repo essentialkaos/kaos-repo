@@ -10,8 +10,8 @@
 
 Summary:        GEOS is a C++ port of the Java Topology Suite
 Name:           geos
-Version:        3.13.1
-Release:        1%{?dist}
+Version:        3.15.1
+Release:        0%{?dist}
 License:        LGPLv2
 Group:          Applications/Engineering
 URL:            https://libgeos.org
@@ -118,6 +118,12 @@ popd
 ################################################################################
 
 %changelog
+* Tue Dec 01 2026 Anton Novojilov <andy@essentialkaos.com> - 3.15.1-0
+- https://github.com/libgeos/geos/blob/3.15.1/NEWS.md
+
+* Tue Dec 01 2026 Anton Novojilov <andy@essentialkaos.com> - 3.14.1-0
+- https://github.com/libgeos/geos/blob/3.14.1/NEWS.md
+
 * Wed Oct 22 2025 Anton Novojilov <andy@essentialkaos.com> - 3.13.1-1
 - Spec refactoring
 
